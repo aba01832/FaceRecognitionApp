@@ -1,17 +1,14 @@
-[app]
-title = Face Recognition
-package.name = facerecapp
-package.domain = org.facerec.app
-version = 1.0
-source.dir = .
-requirements = python3,kivy,requests,Pillow
-android.permissions = INTERNET
-android.api = 31
-android.minapi = 21
-android.target_sdk = 31
-android.ndk = 25b
-android.accept_sdk_license = True
-android.archs = arm64-v8a
-
-[buildozer]
-log_level = 2
+name: Build APK
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Build with Buildozer
+      uses: ArtemSBulgakov/buildozer-action@v1
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: app
+        path: bin/*.apk
