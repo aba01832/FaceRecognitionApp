@@ -11,13 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       
-      - name: Build with Buildozer (acción pre-configurada)
+      - name: Build with Buildozer
         uses: ArtemSBulgakov/buildozer-action@v1
         with:
           workdir: .
           buildozer_version: stable
-          buildozer_target: android debug
-      
+          
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
