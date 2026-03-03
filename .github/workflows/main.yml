@@ -1,24 +1,20 @@
 name: Build APK
 
-on:
-  push:
-    branches: [ "main" ]
-  workflow_dispatch:
+on: [push]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      
-      - name: Build with Buildozer
-        uses: ArtemSBulgakov/buildozer-action@v1
+      - uses: actions/setup-python@v4
         with:
-          workdir: .
-          buildozer_version: stable
-          
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+          python-version: '3.8'
+      - run: |
+          pip install buildozer
+          buildozer init
+          buildozer android debug
+      - uses: actions/upload-artifact@v4
         with:
           name: app
           path: bin/*.apk
